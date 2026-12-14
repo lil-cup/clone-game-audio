@@ -1,14 +1,14 @@
 <!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panda Ball • Студия 03</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 0,#352d55,transparent 58%),#121321;color:#f5f4ff;font:16px system-ui;min-height:100vh}main{max-width:970px;padding:4vh 4vw;margin:auto}small{color:#8bf1dc;font-weight:800;letter-spacing:3px}h1{font-size:clamp(28px,5vw,46px);margin:7px 0 18px;letter-spacing:-1.6px}section{display:grid;grid-template-columns:1fr 1fr;gap:15px}article,footer{background:#24253d;border:1px solid #ffffff17;border-radius:26px;padding:19px}h2{font-size:19px;margin:0 0 12px}button{border:none;background:#383953;color:inherit;font:inherit;font-size:14px;font-weight:620;padding:12px;border-radius:13px;cursor:pointer;transition:background .15s}button:hover{background:#4b4d70}button:active{transform:translateY(1px)}.pick{display:flex;align-items:center;text-align:left;width:100%;margin:4px 0;gap:10px;background:transparent;padding:9px}.pick span{opacity:.64;font-size:12px}.pick i{margin-left:auto;font-style:normal;font-weight:450;font-size:12px;opacity:.8}.pick.active,.gold{background:#ffcf77;color:#34213b}#sounds .active,.mint{background:#80edd6;color:#102637}label{display:flex;gap:10px;align-items:center;font-size:13px;margin:14px 0;color:#d4d4ec}input{width:100%;min-width:40px;accent-color:#80edd6}#track{width:100%;margin-top:7px}footer{margin-top:16px}nav{display:flex;flex-wrap:wrap;gap:6px}p{color:#bebfd9;font-size:14px}#status{color:#8bf1dc;margin-bottom:0} @media(max-width:720px){section{grid-template-columns:1fr}main{padding:18px 10px}.pick{padding:7px}article{padding:16px}}
-.pick[hidden]{display:none} #music,#sounds{margin-top:12px}#forest{margin-top:16px;background:linear-gradient(115deg,#183937,#252b43);border-color:#42605d}
+#music,#sounds{margin-top:12px}#forest{margin-top:16px;background:linear-gradient(115deg,#183937,#252b43);border-color:#42605d}
 #forest h2{color:#98f1d3}#forest h3{margin:0;font-size:21px}#forest p{margin:6px 0 14px}
 #forest button{min-width:145px}#forest label{max-width:390px;margin-bottom:0}
 </style>
 <main><small>PANDA BALL　/　03</small><h1>Звуковая студия</h1>
 <p>Выбери музыку и набор звуков независимо друг от друга. Мелодия повторяется по кругу.</p>
-<section><article><h2>Музыка</h2><nav><button id="recent" class="gold">Новые · 11–20</button><button id="first">01–10</button></nav><div id="music"></div><label>Громкость<input id="vol" type="range" value="18"></label><button id="track" class="gold">▶ Слушать</button></article>
-<article><h2>Эффекты</h2><nav><button id="fxRecent" class="mint">Новые · 11–20</button><button id="fxFirst">01–10</button></nav><div id="sounds"></div><label>Громкость<input id="level" type="range" value="30"></label><nav><button id="round" class="mint">▶ Раунд · 9 с</button><button id="fast">Серия</button><button id="stop">Стоп</button></nav></article></section>
+<section><article><h2>Музыка</h2><div id="music"></div><label>Громкость<input id="vol" type="range" value="18"></label><button id="track" class="gold">▶ Слушать</button></article>
+<article><h2>Эффекты</h2><div id="sounds"></div><label>Громкость<input id="level" type="range" value="30"></label><nav><button id="round" class="mint">▶ Раунд · 9 с</button><button id="fast">Серия</button><button id="stop">Стоп</button></nav></article></section>
 <footer><h2>Отдельные действия</h2><nav id="actions"></nav><p id="status"></p></footer>
 <article id="forest">
 <h2>Мелодии для меню</h2>
@@ -21,7 +21,7 @@
 const $=id=>document.getElementById(id),num=i=>String(i+1).padStart(2,'0')
 const genres=['Калимба','Лоу-фай','Синтезатор','Вальс','Флейта','Щипковые','Чиптюн','Колокольчики','Фанк','Эмбиент']
 const desc=['Упругие клавиши','Мягкий войлок','Эхо сонара','Фарфор','Капли','Деревянные чашки','Ретро','Лёд','Пружинки','Шорох песка']
-let song=0,kit=10,ctx,master,bank=[],pending,seq=0,voices=new Set(),hit=0
+let song=0,kit=0,ctx,master,bank=[],pending,seq=0,voices=new Set(),hit=0
 const bg=new Audio();bg.loop=true
 function volume(value){
  bg.volume=value/100
@@ -34,22 +34,10 @@ function select(id,i){Array.from($(id).children).forEach((el,j)=>el.classList.to
 const additions=[["Pocket Parade", "Свинг", 126], ["Lemon Scooter", "Ска", 114], ["Coconut Postcard", "Босса-нова", 87], ["Panda Detective", "Пиццикато", 119], ["Sunday Window", "Фортепиано", 74], ["Peach Disco", "Диско", 116], ["Bamboo Ferry", "Фолк", 97], ["Button Bazaar", "Балканский танец", 123], ["Bubble Train", "Брейкбит", 102], ["Kite at Dusk", "Акустика", 80]]
 for(const [title,style,tempo] of additions){songs.push(title);genres.push(style);bpm.push(tempo)}
 desc.push(...["Хлопок зёрен", "Фарфоровый звон", "Шорох щётки", "Пружинное желе", "Щипок язычка", "Космический свист", "Стук костяшек", "Бонго", "Искорки", "Пузырчатая плёнка"])
-function collection(id,recent,first,style){
- function show(newest){
-  Array.from($(id).children).forEach((el,i)=>el.hidden=(i>=10)!==newest)
-  $(recent).classList.toggle(style,newest)
-  $(first).classList.toggle(style,!newest)
- }
- $(recent).onclick=()=>show(true)
- $(first).onclick=()=>show(false)
- show(true)
-}
 function list(id,items,details,fn){items.forEach((s,i)=>{let b=document.createElement('button');b.className='pick';b.innerHTML='<span>'+num(i)+'</span>'+s+'<i>'+details[i]+'</i>';b.onclick=()=>fn(i);$(id).append(b)});select(id,0)}
 function tune(i){song=i;select('music',i);bg.src='Music/'+num(i)+' '+songs[i]+(i<10?'.wav':'.mp3')}
 list('music',songs,genres.map((g,i)=>g+' · '+bpm[i]),i=>{tune(i);bg.play()})
 list('sounds',kits,desc,i=>{kit=i;select('sounds',i);run([['button_press',0],['pop_1',.25],['pop_2',.4],['pop_3',.53]])})
-collection('music','recent','first','gold')
-collection('sounds','fxRecent','fxFirst','mint')
 const forestIndex=songs.length
 songs.push('Тропа светлячков')
 $('forestPlay').onclick=()=>{
@@ -61,7 +49,7 @@ $('forestPlay').onclick=()=>{
  }
  bg.play()
 }
-select('sounds',kit);tune(10);$('track').onclick=()=>bg.paused?bg.play():bg.pause()
+select('sounds',kit);tune(0);$('track').onclick=()=>bg.paused?bg.play():bg.pause()
 function showPlayback(){
  $('track').textContent=bg.paused?'▶ Слушать':'Ⅱ Пауза'
  $('forestPlay').textContent=song===forestIndex && !bg.paused?'Ⅱ Пауза':'▶ Слушать'
