@@ -1,74 +1,217 @@
-<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panda Ball • Студия 03</title>
+<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panda Ball • Звуковая студия</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 0,#352d55,transparent 58%),#121321;color:#f5f4ff;font:16px system-ui;min-height:100vh}main{max-width:970px;padding:4vh 4vw;margin:auto}small{color:#8bf1dc;font-weight:800;letter-spacing:3px}h1{font-size:clamp(28px,5vw,46px);margin:7px 0 18px;letter-spacing:-1.6px}section{display:grid;grid-template-columns:1fr 1fr;gap:15px}article,footer{background:#24253d;border:1px solid #ffffff17;border-radius:26px;padding:19px}h2{font-size:19px;margin:0 0 12px}button{border:none;background:#383953;color:inherit;font:inherit;font-size:14px;font-weight:620;padding:12px;border-radius:13px;cursor:pointer;transition:background .15s}button:hover{background:#4b4d70}button:active{transform:translateY(1px)}.pick{display:flex;align-items:center;text-align:left;width:100%;margin:4px 0;gap:10px;background:transparent;padding:9px}.pick span{opacity:.64;font-size:12px}.pick i{margin-left:auto;font-style:normal;font-weight:450;font-size:12px;opacity:.8}.pick.active,.gold{background:#ffcf77;color:#34213b}#sounds .active,.mint{background:#80edd6;color:#102637}label{display:flex;gap:10px;align-items:center;font-size:13px;margin:14px 0;color:#d4d4ec}input{width:100%;min-width:40px;accent-color:#80edd6}#track{width:100%;margin-top:7px}footer{margin-top:16px}nav{display:flex;flex-wrap:wrap;gap:6px}p{color:#bebfd9;font-size:14px}#status{color:#8bf1dc;margin-bottom:0} @media(max-width:720px){section{grid-template-columns:1fr}main{padding:18px 10px}.pick{padding:7px}article{padding:16px}}
-#music,#sounds{margin-top:12px}#forest{margin-top:16px;background:linear-gradient(115deg,#183937,#252b43);border-color:#42605d}
-#forest h2{color:#98f1d3}#forest h3{margin:0;font-size:21px}#forest p{margin:6px 0 14px}
-#forest button{min-width:145px}#forest label{max-width:390px;margin-bottom:0}
+#music,#sounds{margin-top:12px}
+[hidden]{display:none!important}
+#pages{justify-content:center;align-items:center;margin-top:18px}
+#pages button{min-width:50px}
+#pages [aria-current=page]{background:#80edd6;color:#102637}
+
+#preview{position:sticky;bottom:0;background:#24253d;padding:5px 0 12px}
+#preview label{margin:8px 0}
+.pick{flex-wrap:wrap;gap:4px 8px}
+.pick i{text-align:right}
+@media(max-width:720px){#preview button{padding:10px}}
 </style>
-<main><small>PANDA BALL　/　03</small><h1>Звуковая студия</h1>
-<p>Выбери музыку и набор звуков независимо друг от друга. Мелодия повторяется по кругу.</p>
-<section><article><h2>Музыка</h2><div id="music"></div><label>Громкость<input id="vol" type="range" value="18"></label><button id="track" class="gold">▶ Слушать</button></article>
-<article><h2>Эффекты</h2><div id="sounds"></div><label>Громкость<input id="level" type="range" value="30"></label><nav><button id="round" class="mint">▶ Раунд · 9 с</button><button id="fast">Серия</button><button id="stop">Стоп</button></nav></article></section>
+<main><small>PANDA BALL</small><h1>Звуковая студия</h1>
+<section>
+<article>
+<h2>Музыка</h2>
+<div id="playlist">
+<div id="music"></div>
+<label>Громкость<input id="vol" type="range" value="18"></label>
+<button id="track" class="gold">▶ Слушать</button>
+</div>
+</article>
+<article>
+<h2>Эффекты</h2>
+<div id="sounds"></div>
+<div id="preview">
+<label>Громкость<input id="level" type="range" value="30"></label>
+<nav><button id="round" class="mint">▶ Раунд · 9 с</button><button id="fast">Серия</button><button id="stop">Стоп</button></nav>
+</div>
+</article>
+</section>
 <footer><h2>Отдельные действия</h2><nav id="actions"></nav><p id="status"></p></footer>
-<article id="forest">
-<h2>Мелодии для меню</h2>
-<h3>Тропа светлячков</h3>
-<p>Кельтская арфа, деревянная флейта и пиццикато струнных · 0:48 · По кругу</p>
-<button id="forestPlay" class="mint">▶ Слушать</button>
-<label>Громкость<input id="forestVol" type="range" value="18"></label>
-</article></main>
-<script src="data.js"></script><script src="extras.js"></script><script>
+<nav id="pages" aria-label="Страницы студии">
+<button id="page1">1 · Для уровней</button>
+<button id="page2">2 · Музыка и эффекты</button>
+</nav>
+</main>
+<script src="data.js"></script>
+<script src="extras.js"></script>
+<script src="new-effects.js"></script>
+<script>
 const $=id=>document.getElementById(id),num=i=>String(i+1).padStart(2,'0')
 const genres=['Калимба','Лоу-фай','Синтезатор','Вальс','Флейта','Щипковые','Чиптюн','Колокольчики','Фанк','Эмбиент']
 const desc=['Упругие клавиши','Мягкий войлок','Эхо сонара','Фарфор','Капли','Деревянные чашки','Ретро','Лёд','Пружинки','Шорох песка']
-let song=0,kit=0,ctx,master,bank=[],pending,seq=0,voices=new Set(),hit=0
-const bg=new Audio();bg.loop=true
-function volume(value){
- bg.volume=value/100
- $('vol').value=$('forestVol').value=value
-}
-for(const id of ['vol','forestVol']) $(id).oninput=()=>volume($(id).value)
-volume($('vol').value)
-$('level').oninput=()=>{if(master)master.gain.value=$('level').value/100}
-function select(id,i){Array.from($(id).children).forEach((el,j)=>el.classList.toggle('active',i===j));$('status').textContent='♫ '+songs[song]+'　 +　 '+kits[kit]}
 const additions=[["Pocket Parade", "Свинг", 126], ["Lemon Scooter", "Ска", 114], ["Coconut Postcard", "Босса-нова", 87], ["Panda Detective", "Пиццикато", 119], ["Sunday Window", "Фортепиано", 74], ["Peach Disco", "Диско", 116], ["Bamboo Ferry", "Фолк", 97], ["Button Bazaar", "Балканский танец", 123], ["Bubble Train", "Брейкбит", 102], ["Kite at Dusk", "Акустика", 80]]
 for(const [title,style,tempo] of additions){songs.push(title);genres.push(style);bpm.push(tempo)}
 desc.push(...["Хлопок зёрен", "Фарфоровый звон", "Шорох щётки", "Пружинное желе", "Щипок язычка", "Космический свист", "Стук костяшек", "Бонго", "Искорки", "Пузырчатая плёнка"])
-function list(id,items,details,fn){items.forEach((s,i)=>{let b=document.createElement('button');b.className='pick';b.innerHTML='<span>'+num(i)+'</span>'+s+'<i>'+details[i]+'</i>';b.onclick=()=>fn(i);$(id).append(b)});select(id,0)}
-function tune(i){song=i;select('music',i);bg.src='Music/'+num(i)+' '+songs[i]+(i<10?'.wav':'.mp3')}
-list('music',songs,genres.map((g,i)=>g+' · '+bpm[i]),i=>{tune(i);bg.play()})
-list('sounds',kits,desc,i=>{kit=i;select('sounds',i);run([['button_press',0],['pop_1',.25],['pop_2',.4],['pop_3',.53]])})
-const forestIndex=songs.length
-songs.push('Тропа светлячков')
-$('forestPlay').onclick=()=>{
- if(song===forestIndex && !bg.paused){bg.pause();return}
- if(song!==forestIndex){
-  song=forestIndex
-  select('music',song)
-  bg.src='Music/Forest.mp3'
- }
- bg.play()
+
+const levelTracks = [
+  ["Undercover", "Камерная погоня", 116],
+  ["Carbon", "Ночной грув", 110],
+  ["Pendulum", "Рояль и струны", 108],
+  ["Silhouette", "Трип-хоп", 98],
+  ["Pursuit", "Струнные и томы", 124],
+  ["Low Orbit", "Космический пульс", 112],
+  ["Hidden Garden", "Кото и флейта", 106],
+  ["In Transit", "Брейкбит", 119],
+  ["Night Watch", "Контрабас и вибрафон", 104],
+  ["Glass Engine", "Арфа и секвенсор", 118],
+  ["Slow Burn", "Неоклассика", 102],
+  ["Slipstream", "Мягкий хаус", 122],
+  ["Whisper Run", "Смычки и щипки", 114],
+  ["Ember", "Гитара и кахон", 109],
+  ["Afterimage", "Даунтемпо", 100],
+  ["Side Street", "Шпионский джаз", 117],
+  ["Underground", "Гараж", 126],
+  ["Tide Clock", "Эхо и струны", 111],
+  ["Red Thread", "Кинематографичная", 120],
+  ["Midnight Line", "Электроника", 115]
+]
+const archiveTracks=songs.map((name,i)=>[name,genres[i],bpm[i]])
+let song=0, kit=0, hit=0, seq=0, page=1
+let ctx, master
+const bank=[]
+const voices=new Set()
+const bg=new Audio()
+bg.loop=true
+$('vol').oninput=()=>bg.volume=$('vol').value/100
+$('vol').oninput()
+$('level').oninput=()=>{if(master)master.gain.value=$('level').value/100}
+bg.onplay=bg.onpause=()=>{
+  $('track').textContent=bg.paused?'▶ Слушать':'Ⅱ Пауза'
 }
-select('sounds',kit);tune(0);$('track').onclick=()=>bg.paused?bg.play():bg.pause()
-function showPlayback(){
- $('track').textContent=bg.paused?'▶ Слушать':'Ⅱ Пауза'
- $('forestPlay').textContent=song===forestIndex && !bg.paused?'Ⅱ Пауза':'▶ Слушать'
+$('track').onclick=()=>bg.paused?bg.play():bg.pause()
+
+function select(id,index){
+  Array.from($(id).children).forEach((el,j)=>el.classList.toggle('active',index===j))
+  const title=page===1?levelTracks[song][0]:songs[song]
+  const effect=page===1?newKits[kit][0]:kits[kit]
+  $('status').textContent=title+'  +  '+effect
 }
-bg.onplay=bg.onpause=showPlayback
-function clear(){seq++;for(const a of voices)a.stop();voices.clear()}
+function list(id,items,details,choose){
+  $(id).replaceChildren()
+  items.forEach((name,i)=>{
+    const button=document.createElement('button')
+    button.className='pick'
+    button.innerHTML='<span>'+num(i)+'</span>'+name+'<i>'+details[i]+'</i>'
+    button.onclick=()=>choose(i)
+    $(id).append(button)
+  })
+}
+function tune(i){
+  song=i
+  select('music',i)
+  bg.src=page===1
+    ? 'Level Music/'+num(i)+' '+levelTracks[i][0]+'.wav'
+    : 'Music/'+num(i)+' '+songs[i]+(i<10?'.wav':'.mp3')
+}
+function preview(i){
+  kit=i
+  hit=0
+  select('sounds',kit)
+  run([['button_press',0],['launch',.16],...series(4,.13,.47)])
+}
+const selections=[{song:0,kit:0},{song:0,kit:0}]
+function showPage(number){
+  $('stop').onclick()
+  selections[page-1]={song,kit}
+  page=number
+  kit=selections[page-1].kit
+  hit=0
+  for(const i of [1,2])$('page'+i).setAttribute('aria-current',i===page?'page':'false')
+  const tracks=page===1?levelTracks:archiveTracks
+  list('music',tracks.map(t=>t[0]),tracks.map(t=>t[1]+' · '+t[2]),i=>{tune(i);bg.play()})
+  tune(selections[page-1].song)
+  if(page===1)list('sounds',newKits.map(k=>k[0]),newKits.map(k=>k[1]),preview)
+  else list('sounds',kits,desc,preview)
+  select('sounds',kit)
+  window.scrollTo(0,0)
+}
+$('page1').onclick=()=>showPage(1)
+$('page2').onclick=()=>showPage(2)
+
+async function decode(data){
+  return ctx.decodeAudioData(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer)
+}
+async function loadKit(number,index){
+  if(number===1){
+    // Все действия одного набора лежат в одном WAV.
+    const buffer=await decode(newSamples[index])
+    return Object.fromEntries(Object.entries(regions).map(([name,[offset,duration]])=>
+      [name,{buffer,offset,duration}]))
+  }
+  return Object.fromEntries(await Promise.all(Object.entries(samples[index]).map(async ([name,data])=>{
+    const buffer=await decode(data)
+    return [name,{buffer,offset:0,duration:buffer.duration}]
+  })))
+}
+function clear(){
+  seq++
+  for(const source of voices)source.stop()
+  voices.clear()
+}
 async function run(events){
- clear();let ticket=seq
- if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination);$('level').oninput()}
- await ctx.resume()
- const k=kit
- if(!bank[k])bank[k]=Promise.all(Object.entries(samples[k]).map(async ([name,data])=>[name,await ctx.decodeAudioData(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer)])).then(Object.fromEntries)
- const sounds=await bank[k];if(seq!==ticket)return
- const start=ctx.currentTime+.012
- for(const [key,t] of events){let a=ctx.createBufferSource(),g=ctx.createGain();a.buffer=sounds[key];g.gain.value=({button_press:.72,launch:.8,coin:.5,coins_burst:.5,win:1.26,fail:1.26})[key]||1;a.connect(g);g.connect(master);voices.add(a);a.onended=()=>voices.delete(a);a.start(start+t)}
+  clear()
+  const ticket=seq
+  if(!ctx){
+    ctx=new AudioContext()
+    master=ctx.createGain()
+    master.connect(ctx.destination)
+    $('level').oninput()
+  }
+  await ctx.resume()
+  if(ticket!==seq)return
+  const index=page===1?kit:newKits.length+kit
+  bank[index]??=loadKit(page,kit)
+  const sounds=await bank[index]
+  if(ticket!==seq)return
+  const start=ctx.currentTime+.012
+  for(const [key,time,volume=1] of events){
+    const source=ctx.createBufferSource()
+    const gain=ctx.createGain()
+    const {buffer,offset,duration}=sounds[key]
+    source.buffer=buffer
+    gain.gain.value=volume*(({button_press:.72,launch:.8,coin:.5,coins_burst:.5,win:1.26,fail:1.26})[key]||1)
+    source.connect(gain)
+    gain.connect(master)
+    voices.add(source)
+    source.onended=()=>voices.delete(source)
+    source.start(start+time,offset,duration)
+  }
 }
-function series(n,dt,start=0){return Array.from({length:n},(_,i)=>['pop_'+[2,4,1,3,4,2,3,1][i%8],start+i*dt])}
+function series(n,dt,start=0){
+  const hits=[2,4,1,3,4,2,3,1]
+  const accents=[1,.72,.92,.66,.85,.77,1,.69]
+  if(page===2 || dt>=.1){
+    return Array.from({length:n},(_,i)=>[
+      'pop_'+hits[i%hits.length],start+i*dt,page===2?1:accents[i%accents.length]
+    ])
+  }
+
+  // Длинным звукам даём отзвучать. Между акцентами остаются тихие попадания.
+  const [,,gaps]=newKits[kit]
+  const events=[]
+  let nextAccent=0
+  let beat=0
+  for(let i=0;i<n;i++){
+    const strong=i===nextAccent
+    const sample=hits[(strong?beat:i)%hits.length]
+    const volume=strong?accents[beat%accents.length]*.74:.1
+    events.push(['pop_'+sample,start+i*dt,i===0?1:volume])
+    if(strong){
+      nextAccent+=Math.max(1,Math.round(gaps[beat%gaps.length]/dt))
+      beat++
+    }
+  }
+  return events
+}
 $('fast').onclick=()=>run(series(36,.045))
 $('round').onclick=()=>{if(bg.paused)bg.play();run([['button_press',0],['launch',.32],...series(8,.17,.65),['launch',2.2],...series(14,.095,2.52),['coin',4],['launch',4.5],...series(32,.045,4.87),['coins_burst',6.6],['win',7.4]])}
 $('stop').onclick=()=>{clear();bg.pause();bg.currentTime=0}
 for(let [key,name] of Object.entries({button_press:'Тап',launch:'Запуск',pop:'Попадание',coin:'Монета',coins_burst:'Награда',win:'Победа',fail:'Проигрыш'})){let b=document.createElement('button');b.textContent=name;b.onclick=()=>run([[key=='pop'?'pop_'+(1+hit++%4):key,0]]);$('actions').append(b)}
+showPage(1)
 </script></html>
